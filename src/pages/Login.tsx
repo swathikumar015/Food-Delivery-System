@@ -16,6 +16,10 @@ const Login = () => {
   const [signupName, setSignupName] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
+  const [landmark, setLandmark] = useState('');
+  const [floorNo, setFloorNo] = useState('');
+  const [area, setArea] = useState('');
+  const [street, setStreet] = useState('');
 
   const { login, signup, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -52,7 +56,12 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      const success = await signup(signupEmail, signupPassword, signupName);
+      const success = await signup(signupEmail, signupPassword, signupName, {
+        landmark,
+        floor_no: floorNo,
+        area,
+        street,
+      });
       if (success) {
         toast.success('Account created successfully!');
         navigate(redirect);
@@ -149,6 +158,26 @@ const Login = () => {
                     minLength={6}
                   />
                 </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-landmark">Landmark</Label>
+                    <Input id="signup-landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-floor">Floor No</Label>
+                    <Input id="signup-floor" value={floorNo} onChange={(e) => setFloorNo(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-area">Area</Label>
+                    <Input id="signup-area" value={area} onChange={(e) => setArea(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-street">Street</Label>
+                    <Input id="signup-street" value={street} onChange={(e) => setStreet(e.target.value)} />
+                  </div>
+                </div>
+
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? 'Creating account...' : 'Sign Up'}
                 </Button>

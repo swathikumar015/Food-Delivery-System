@@ -33,7 +33,7 @@ export const restaurants: Restaurant[] = [
     id: '4',
     name: 'Spice Garden',
     description: 'Aromatic Indian curries and tandoor specials',
-    image: '/images/spice-garden.jpg',
+    image: '/Users/svojasa/Desktop/Sem 5/DBMS/miniproject/images/688b48a128c5ed2b5e2f4a14_1753958561150.jpg',
     rating: 4.6,
     delivery_time: '35-45 min',
     cuisine: 'Indian',

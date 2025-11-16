@@ -3,7 +3,7 @@ import { CartItem, FoodItem } from '@/types';
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (item: FoodItem) => void;
+  addToCart: (item: FoodItem) => boolean; // returns false if adding from different restaurant
   removeFromCart: (itemId: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
   clearCart: () => void;
@@ -27,6 +27,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cart]);
 
   const addToCart = (item: FoodItem) => {
+    // Enforce single-restaurant cart
+    if (cart.length > 0 && cart[0].restaurant_id !== item.restaurant_id) {
+      return false;
+    }
     setCart((prev) => {
       const existing = prev.find((cartItem) => cartItem.id === item.id);
       if (existing) {
@@ -38,6 +42,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prev, { ...item, quantity: 1 }];
     });
+    return true;
   };
 
   const removeFromCart = (itemId: string) => {

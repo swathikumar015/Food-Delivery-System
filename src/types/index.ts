@@ -25,6 +25,7 @@ export interface FoodItem {
   price: number;
   image: string;
   category: string;
+  inStock?: boolean; // optional, from DB
 }
 
 export interface CartItem extends FoodItem {

@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import RestaurantCard from '@/components/RestaurantCard';
-import { restaurants } from '@/data/mockData';
+import { useQuery } from '@tanstack/react-query';
+import { fetchRestaurants } from '@/lib/api';
 import heroImage from '@/assets/hero-food.jpg';
 
 const Home = () => {
+  const { data: restaurants = [] } = useQuery({ queryKey: ['restaurants'], queryFn: fetchRestaurants });
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -51,7 +54,7 @@ const Home = () => {
           </div>
           
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {restaurants.map((restaurant) => (
+            {restaurants.slice(0, 4).map((restaurant: any) => (
               <RestaurantCard key={restaurant.id} restaurant={restaurant} />
             ))}
           </div>

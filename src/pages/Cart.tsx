@@ -56,7 +56,7 @@ const Cart = () => {
                         <div>
                           <h3 className="mb-1 font-semibold">{item.name}</h3>
                           <p className="text-sm text-muted-foreground">
-                            ${item.price.toFixed(2)} each
+                            ₹{item.price.toFixed(2)} each
                           </p>
                         </div>
                         <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ const Cart = () => {
                           </div>
                           <div className="flex items-center gap-4">
                             <span className="font-bold text-primary">
-                              ${(item.price * item.quantity).toFixed(2)}
+                              ₹{(item.price * item.quantity).toFixed(2)}
                             </span>
                             <Button
                               variant="ghost"
@@ -110,17 +110,17 @@ const Cart = () => {
                 <div className="space-y-3 border-b pb-4">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Subtotal</span>
-                    <span>${getTotal().toFixed(2)}</span>
+                    <span>₹{getTotal().toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Delivery Fee</span>
-                    <span>$2.99</span>
+                    <span>₹50.00</span>
                   </div>
                 </div>
                 <div className="mb-6 mt-4 flex justify-between text-lg font-bold">
                   <span>Total</span>
                   <span className="text-primary">
-                    ${(getTotal() + 2.99).toFixed(2)}
+                    ₹{(getTotal() + 50).toFixed(2)}
                   </span>
                 </div>
                 <Button className="w-full" size="lg" onClick={handleCheckout}>

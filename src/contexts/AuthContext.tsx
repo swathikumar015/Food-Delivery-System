@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '@/types';
+import { apiLogin, apiSignup } from '@/lib/api';
 
 interface AuthContextType {
   user: User | null;
@@ -15,7 +16,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    // Check for existing session in localStorage
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -23,54 +23,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    // In production, this would call your MySQL backend API
-    // For now, simulate with localStorage
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    const foundUser = users.find((u: any) => u.email === email && u.password === password);
-    
-    if (foundUser) {
+    try {
+      const data = await apiLogin(email, password);
       const userData: User = {
-        id: foundUser.id,
-        email: foundUser.email,
-        name: foundUser.name,
-        created_at: foundUser.created_at,
+        id: String(data.id),
+        email: data.email,
+        name: data.name,
+        created_at: data.created_at || new Date().toISOString(),
       };
       setUser(userData);
       localStorage.setItem('user', JSON.stringify(userData));
       return true;
-    }
-    return false;
-  };
-
-  const signup = async (email: string, password: string, name: string): Promise<boolean> => {
-    // In production, this would call your MySQL backend API
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    
-    // Check if user already exists
-    if (users.some((u: any) => u.email === email)) {
+    } catch {
       return false;
     }
+  };
 
-    const newUser = {
-      id: Date.now().toString(),
-      email,
-      password, // In production, this would be hashed on the backend
-      name,
-      created_at: new Date().toISOString(),
-    };
-
-    users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(users));
-
-    const userData: User = {
-      id: newUser.id,
-      email: newUser.email,
-      name: newUser.name,
-      created_at: newUser.created_at,
-    };
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
-    return true;
+  const signup = async (
+    email: string,
+    password: string,
+    name: string,
+    address?: { landmark?: string; floor_no?: string; area?: string; street?: string }
+  ): Promise<boolean> => {
+    try {
+      const data = await apiSignup(name, email, password, address);
+      const userData: User = {
+        id: String(data.id),
+        email: data.email,
+        name: data.name,
+        created_at: data.created_at || new Date().toISOString(),
+      };
+      setUser(userData);
+      localStorage.setItem('user', JSON.stringify(userData));
+      return true;
+    } catch {
+      return false;
+    }
   };
 
   const logout = () => {

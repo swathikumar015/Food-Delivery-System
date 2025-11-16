@@ -28,6 +28,9 @@ const Navbar = () => {
           <Link to="/restaurants">
             <Button variant="ghost">Restaurants</Button>
           </Link>
+          <Link to="/admin">
+            <Button variant="ghost">Admin</Button>
+          </Link>
 
           <Link to="/cart" className="relative">
             <Button variant="ghost" size="icon">
